@@ -1,0 +1,14 @@
+[
+  {
+    "id": "c78c7cb5-b5cc-4a0c-8c6e-18193517fb45",
+    "day": "2026-06-16",
+    "start_time": "16:30",
+    "end_time": "18:00",
+    "title": "GYM",
+    "place": "titanium",
+    "note": "",
+    "color": "#4fae8a",
+    "repeat_type": "weekly",
+    "repeat_until": "2026-12-21"
+  }
+]

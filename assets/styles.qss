@@ -1,0 +1,96 @@
+QMainWindow {
+  background: #f5f6f8;
+  color: #20242a;
+  font-family: "Segoe UI", "Inter", Arial, sans-serif;
+  font-size: 13px;
+}
+
+QFrame#toolbar {
+  background: #ffffff;
+  border-bottom: 1px solid #d8dce2;
+}
+
+QLabel#weekLabel {
+  color: #282d35;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+QPushButton {
+  background: #ffffff;
+  border: 1px solid #cfd5dd;
+  border-radius: 6px;
+  color: #2d333b;
+  min-height: 32px;
+  padding: 0 14px;
+}
+
+QPushButton:hover {
+  background: #f3f7fa;
+  border-color: #b7c1cc;
+}
+
+QPushButton:pressed {
+  background: #e8eef4;
+}
+
+QPushButton#primaryButton {
+  background: #1f8a9d;
+  border-color: #1f8a9d;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+QPushButton#primaryButton:hover {
+  background: #187f91;
+}
+
+QPushButton#navButton {
+  font-size: 22px;
+  font-weight: 700;
+  min-width: 34px;
+  padding: 0;
+}
+
+QScrollArea#plannerScroll {
+  border: none;
+  background: #fafafa;
+}
+
+QDialog {
+  background: #ffffff;
+  color: #20242a;
+}
+
+QLineEdit,
+QTextEdit,
+QComboBox,
+QSpinBox,
+QDateEdit {
+  background: #ffffff;
+  border: 1px solid #cfd5dd;
+  border-radius: 5px;
+  min-height: 28px;
+  padding: 3px 7px;
+}
+
+QLineEdit:focus,
+QTextEdit:focus,
+QComboBox:focus,
+QSpinBox:focus,
+QDateEdit:focus {
+  border-color: #1f8a9d;
+}
+
+QTextEdit {
+  min-height: 72px;
+}
+
+QLabel#hintLabel {
+  color: #69717d;
+}
+
+QPushButton#colorButton {
+  min-width: 76px;
+  color: #111827;
+}

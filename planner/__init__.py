@@ -1,0 +1,2 @@
+"""Future planner desktop app."""
+
