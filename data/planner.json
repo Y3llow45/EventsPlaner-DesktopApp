@@ -10,5 +10,29 @@
     "color": "#4fae8a",
     "repeat_type": "weekly",
     "repeat_until": "2026-12-21"
+  },
+  {
+    "id": "55d2c7ad-bbe3-40ab-9723-f12f360d8c90",
+    "day": "2026-06-23",
+    "start_time": "16:30",
+    "end_time": "18:00",
+    "title": "GYM",
+    "place": "titanium",
+    "note": "",
+    "color": "#4fae8a",
+    "repeat_type": "none",
+    "repeat_until": null
+  },
+  {
+    "id": "f5417a62-bba3-4aae-88a0-58f21d4737e0",
+    "day": "2026-06-23",
+    "start_time": "16:30",
+    "end_time": "18:00",
+    "title": "GYM",
+    "place": "titanium",
+    "note": "",
+    "color": "#F49ABC",
+    "repeat_type": "none",
+    "repeat_until": null
   }
 ]

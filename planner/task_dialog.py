@@ -41,6 +41,7 @@ class TaskDialog(QDialog):
         self._existing_id = task.id if task else None
         self._selected_color = task.color if task else DEFAULT_COLORS[0]
         self._snap_minutes = snap_minutes
+        self.delete_requested = False
 
         base_day = task.day if task else initial_day or date.today()
         start_minutes = task.start_minutes if task else initial_start_minutes
@@ -93,6 +94,9 @@ class TaskDialog(QDialog):
         form.addRow("Color", self._build_color_row())
 
         buttons = QDialogButtonBox(QDialogButtonBox.StandardButton.Cancel | QDialogButtonBox.StandardButton.Ok)
+        if task:
+            delete_button = buttons.addButton("Delete", QDialogButtonBox.ButtonRole.DestructiveRole)
+            delete_button.clicked.connect(self._request_delete)
         buttons.accepted.connect(self.accept)
         buttons.rejected.connect(self.reject)
 
@@ -164,6 +168,10 @@ class TaskDialog(QDialog):
         return date(qdate.year(), qdate.month(), qdate.day())
 
     def accept(self) -> None:
+        if self.delete_requested:
+            super().accept()
+            return
+
         title = self.title_input.text().strip()
         if not title:
             QMessageBox.warning(self, "Missing name", "Add a task name first.")
@@ -195,3 +203,7 @@ class TaskDialog(QDialog):
         )
         task.normalize()
         return task
+
+    def _request_delete(self) -> None:
+        self.delete_requested = True
+        self.accept()

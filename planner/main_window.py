@@ -126,27 +126,36 @@ class PlannerMainWindow(QMainWindow):
             return
         dialog = TaskDialog(task=task, snap_minutes=self.settings.snap_minutes, parent=self)
         if dialog.exec():
+            if dialog.delete_requested:
+                self._delete_task(task_id, confirm=True)
+                return
             updated = dialog.get_task()
             self.tasks = [updated if item.id == task_id else item for item in self.tasks]
             self._save_and_refresh()
 
     def delete_task(self, task_id: str) -> None:
+        self._delete_task(task_id, confirm=True)
+
+    def _delete_task(self, task_id: str, *, confirm: bool) -> None:
         task = self._find_task(task_id)
         if not task:
             return
-        message = "Delete this task?"
-        if task.repeat_type != "none":
-            message = "Delete this repeating task and all future visible occurrences?"
-        answer = QMessageBox.question(
-            self,
-            "Delete Task",
-            message,
-            QMessageBox.StandardButton.Cancel | QMessageBox.StandardButton.Yes,
-            QMessageBox.StandardButton.Cancel,
-        )
-        if answer == QMessageBox.StandardButton.Yes:
-            self.tasks = [item for item in self.tasks if item.id != task_id]
-            self._save_and_refresh()
+        if confirm:
+            message = "Delete this task?"
+            if task.repeat_type != "none":
+                message = "Delete this repeating task and all future visible occurrences?"
+            answer = QMessageBox.question(
+                self,
+                "Delete Task",
+                message,
+                QMessageBox.StandardButton.Cancel | QMessageBox.StandardButton.Yes,
+                QMessageBox.StandardButton.Cancel,
+            )
+            if answer != QMessageBox.StandardButton.Yes:
+                return
+
+        self.tasks = [item for item in self.tasks if item.id != task_id]
+        self._save_and_refresh()
 
     def duplicate_task(self, task_id: str, occurrence_day: date) -> None:
         task = self._find_task(task_id)

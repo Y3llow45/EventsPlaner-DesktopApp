@@ -67,6 +67,9 @@ class WeekView(QWidget):
         self._paint_tasks(painter, day_width, body_top)
 
     def mouseDoubleClickEvent(self, event) -> None:
+        if event.button() != Qt.MouseButton.LeftButton:
+            return
+
         point = event.position()
         hitbox = self._hitbox_at(point)
         if hitbox:
@@ -303,7 +306,7 @@ class WeekView(QWidget):
 
     def _hitbox_at(self, point: QPoint | QPoint) -> _HitBox | None:
         for hitbox in reversed(self._hitboxes):
-            if hitbox.rect.contains(point):
+            if hitbox.rect.contains(float(point.x()), float(point.y())):
                 return hitbox
         return None
 
